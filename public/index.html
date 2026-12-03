@@ -178,7 +178,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 <section class="band" id="calc">
   <div class="wrap">
     <h2>What's your time worth?</h2>
-    <p class="lede">Move the sliders to match your business. This is your own estimate, not a promise; it shows how much time the agents could give you back.</p>
+    <p class="lede">Move the sliders to match your business. This is your own estimate, not a promise; it shows what the programme costs against the time you'd get back.</p>
     <div class="calc">
       <div class="ctl">
         <div><label for="hrs">Admin hours a week the six agents could take on <output id="hrsOut">5</output></label><input type="range" id="hrs" min="1" max="15" step="1" value="5"><span class="hint">Think replying to enquiries, quotes, chasing payments, posting, follow-ups.</span></div>
@@ -186,7 +186,11 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
       </div>
       <div class="result" aria-live="polite">
         <div class="big" id="bigHrs">76 hours</div>
-        <div class="lab">back during the six months, worth about <b id="barV"></b> of your time</div>
+        <div class="lab">back during the six months</div>
+        <div class="bars">
+          <div class="row"><span>Time back, in $</span><div class="track"><div class="fill v" id="barV"></div></div></div>
+          <div class="row"><span>Programme cost</span><div class="track"><div class="fill c" id="barC"></div></div></div>
+        </div>
         <div class="after">After month six, all six agents running: <b id="afterHrs">22 hours</b> a month, worth about <b id="afterVal">$1,300</b>.</div>
         <p class="note">Agents arrive one a month, so the estimate builds up gradually: month one counts one sixth of your hours, month six counts all of them. Your Claude plan and app subscriptions are extra.</p>
       </div>
@@ -306,12 +310,13 @@ $('months').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='Arr
 
 const nz=n=>'$'+Math.round(n).toLocaleString('en-NZ');
 function calc(){
-  const h=+$('hrs').value,r=+$('rate').value;
+  const h=+$('hrs').value,r=+$('rate').value,COST=4800;
   $('hrsOut').textContent=h+(h===1?' hr':' hrs');$('rateOut').textContent='$'+r;
   const ramp=h*(52/12)*(1+2+3+4+5+6)/6;
-  const val=ramp*r;
+  const val=ramp*r,max=Math.max(val,COST);
   $('bigHrs').textContent=Math.round(ramp)+' hours';
-  $('barV').textContent=nz(val);
+  $('barV').style.width=Math.max(8,val/max*100)+'%';$('barV').textContent=nz(val);
+  $('barC').style.width=Math.max(8,COST/max*100)+'%';$('barC').textContent=nz(COST);
   const mh=h*52/12;$('afterHrs').textContent=Math.round(mh)+' hours';$('afterVal').textContent=nz(mh*r);
 }
 $('hrs').addEventListener('input',calc);$('rate').addEventListener('input',calc);
