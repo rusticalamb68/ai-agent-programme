@@ -189,7 +189,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
         <div class="lab">back during the six months</div>
         <div class="bars">
           <div class="row"><span>Time back, in $</span><div class="track"><div class="fill v" id="barV"></div></div></div>
-          <div class="row"><span>Programme cost</span><div class="track"><div class="fill c" id="barC"></div></div></div>
+          <div class="row"><span>Programme cost, 6 months</span><div class="track"><div class="fill c" id="barC"></div></div></div>
         </div>
         <div class="after">After month six, all six agents running: <b id="afterHrs">22 hours</b> a month, worth about <b id="afterVal">$1,300</b>.</div>
         <p class="note">Agents arrive one a month, so the estimate builds up gradually: month one counts one sixth of your hours, month six counts all of them. Your Claude plan and app subscriptions are extra.</p>
@@ -316,7 +316,7 @@ function calc(){
   const val=ramp*r,max=Math.max(val,COST);
   $('bigHrs').textContent=Math.round(ramp)+' hours';
   $('barV').style.width=Math.max(8,val/max*100)+'%';$('barV').textContent=nz(val);
-  $('barC').style.width=Math.max(8,COST/max*100)+'%';$('barC').textContent=nz(COST);
+  $('barC').style.width=Math.max(8,COST/max*100)+'%';$('barC').textContent='$800 a month';
   const mh=h*52/12;$('afterHrs').textContent=Math.round(mh)+' hours';$('afterVal').textContent=nz(mh*r);
 }
 $('hrs').addEventListener('input',calc);$('rate').addEventListener('input',calc);
