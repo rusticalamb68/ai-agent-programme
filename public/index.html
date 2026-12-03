@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6-Month AI Agent Programme</title>
-<meta name="description" content="One new AI agent built for your business every month for six months. $800 + GST a month. Every agent drafts, you approve.">
+<meta name="description" content="One new AI agent built for your business every month for six months. Every agent drafts, you approve.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -146,7 +146,6 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
     <div>
       <h1>One new AI agent for your business, every month for six months</h1>
       <p class="sub">I build, test and hand over a working AI agent each month, fitted to the tools you already use. Each one takes a piece of admin off your plate, and nothing goes out without your say-so.</p>
-      <div class="price"><b>$800</b><span>+ GST a month · 6 months · $4,800 total</span></div>
       <div class="ctas"><a class="btn" href="#contact">Book a free 20-minute chat</a><a class="btn alt" href="#agents">See the six agents</a></div>
       <p style="margin-top:14px;font-size:15px">Already signed up? <a href="/questionnaire/" style="font-weight:600">Start your setup questionnaire</a></p>
     </div>
@@ -179,7 +178,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 <section class="band" id="calc">
   <div class="wrap">
     <h2>What's your time worth?</h2>
-    <p class="lede">Move the sliders to match your business. This is your own estimate, not a promise; it shows what the programme costs against the time you'd get back.</p>
+    <p class="lede">Move the sliders to match your business. This is your own estimate, not a promise; it shows how much time the agents could give you back.</p>
     <div class="calc">
       <div class="ctl">
         <div><label for="hrs">Admin hours a week the six agents could take on <output id="hrsOut">5</output></label><input type="range" id="hrs" min="1" max="15" step="1" value="5"><span class="hint">Think replying to enquiries, quotes, chasing payments, posting, follow-ups.</span></div>
@@ -187,11 +186,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
       </div>
       <div class="result" aria-live="polite">
         <div class="big" id="bigHrs">76 hours</div>
-        <div class="lab">back during the six months</div>
-        <div class="bars">
-          <div class="row"><span>Time back, in $</span><div class="track"><div class="fill v" id="barV"></div></div></div>
-          <div class="row"><span>Programme cost</span><div class="track"><div class="fill c" id="barC"></div></div></div>
-        </div>
+        <div class="lab">back during the six months, worth about <b id="barV"></b> of your time</div>
         <div class="after">After month six, all six agents running: <b id="afterHrs">22 hours</b> a month, worth about <b id="afterVal">$1,300</b>.</div>
         <p class="note">Agents arrive one a month, so the estimate builds up gradually: month one counts one sixth of your hours, month six counts all of them. Your Claude plan and app subscriptions are extra.</p>
       </div>
@@ -220,7 +215,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
       <div style="margin-top:12px">
         <details><summary>Do I need to be good with technology?</summary><p>No. I do the setup. You get a short handover and a how-to guide, and most agents simply leave drafts in your inbox for you to check.</p></details>
         <details><summary>Will anything be sent without me checking?</summary><p>No. Every agent prepares drafts, reminders or posts for you to approve. You stay in control of what goes to your customers.</p></details>
-        <details><summary>What do I pay for apart from the $800 a month?</summary><p>Your own Claude plan, because the agents connect to your accounts, plus any app subscriptions you already have or choose to add. I'll tell you exactly what's needed before we start.</p></details>
+        <details><summary>What do I pay for apart from the programme fee?</summary><p>Your own Claude plan, because the agents connect to your accounts, plus any app subscriptions you already have or choose to add. I'll tell you exactly what's needed before we start.</p></details>
         <details><summary>Can we change the order of the agents?</summary><p>Yes. We start with whatever costs you the most time or money, and we can swap an agent for something more useful to your business.</p></details>
         <details><summary>I use MYOB, not Xero. Does that matter?</summary><p>Not much. Where there's no direct connection, we use a simple export so the agent can still do its job.</p></details>
         <details><summary>What happens after six months?</summary><p>The agents are yours and keep running. You can stop there, or carry on with support and new agents on a monthly basis.</p></details>
@@ -261,7 +256,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
       <div class="copied" id="copied" role="status"></div>    </div>
   </div>
 </section>
-<footer><div class="wrap">6-Month AI Agent Programme · $800 + GST a month for six months · Every agent drafts, you approve.</div></footer>
+<footer><div class="wrap">6-Month AI Agent Programme · Every agent drafts, you approve.</div></footer>
 
 <script>
 {
@@ -311,13 +306,12 @@ $('months').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='Arr
 
 const nz=n=>'$'+Math.round(n).toLocaleString('en-NZ');
 function calc(){
-  const h=+$('hrs').value,r=+$('rate').value,COST=4800;
+  const h=+$('hrs').value,r=+$('rate').value;
   $('hrsOut').textContent=h+(h===1?' hr':' hrs');$('rateOut').textContent='$'+r;
   const ramp=h*(52/12)*(1+2+3+4+5+6)/6;
-  const val=ramp*r,max=Math.max(val,COST);
+  const val=ramp*r;
   $('bigHrs').textContent=Math.round(ramp)+' hours';
-  $('barV').style.width=Math.max(8,val/max*100)+'%';$('barV').textContent=nz(val);
-  $('barC').style.width=Math.max(8,COST/max*100)+'%';$('barC').textContent=nz(COST);
+  $('barV').textContent=nz(val);
   const mh=h*52/12;$('afterHrs').textContent=Math.round(mh)+' hours';$('afterVal').textContent=nz(mh*r);
 }
 $('hrs').addEventListener('input',calc);$('rate').addEventListener('input',calc);

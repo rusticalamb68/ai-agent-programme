@@ -1,13 +1,13 @@
 # 6-Month AI Agent Programme
 
-Interactive sales brochure for Rustica's small business offer: one new AI agent built and handed over every month for six months, at $800 + GST a month.
+Interactive sales brochure for Rustica's small business offer: one new AI agent built and handed over every month for six months.
 
 ## What's on the page
 
-- The offer and price, with a six-step graphic for months 1–6
+- The offer, with a six-step graphic for months 1–6
 - An explorer for the six agents, with a before-and-after for each
 - What's included every month
-- A time-back calculator that compares the owner's own estimate with the programme cost
+- A time-back calculator that shows the owner their own estimate of time back
 - Who it's for, frequently asked questions, about Rustica, and contact details
 - A link to the setup questionnaire at `/questionnaire/`
 
