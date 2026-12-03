@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/questionnaire", "destination": "/api/questionnaire" },
+    { "source": "/questionnaire/", "destination": "/api/questionnaire" }
+  ],
+  "functions": { "api/questionnaire.js": { "includeFiles": "private/**", "maxDuration": 10 } }
+}

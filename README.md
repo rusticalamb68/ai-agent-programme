@@ -13,11 +13,12 @@ Interactive sales brochure for Rustica's small business offer: one new AI agent 
 
 ## Files
 
-- `index.html`: the brochure (HTML, CSS and JavaScript in one file, no build step).
-- `questionnaire/index.html`: the setup questionnaire. Owners answer by typing or speaking and download a Markdown brief for each agent.
+- `public/index.html`: the brochure (HTML, CSS and JavaScript in one file, no build step).
+- `private/questionnaire.html`: the setup questionnaire. Owners answer by typing or speaking and download a Markdown brief for each agent. It is not served directly.
+- `api/questionnaire.js`: serves the questionnaire at `/questionnaire/` only after the visitor enters the password (`QUESTIONNAIRE_PASSWORD` in Vercel). Access is remembered for 30 days on that device.
 
 Live at https://agents.rusticalamb.com
 
 ## Deploying
 
-Vercel serves `index.html` as a static site. Every push to `main` deploys automatically.
+Vercel serves `public/` as a static site and `api/` as functions. Every push to `main` deploys automatically.
