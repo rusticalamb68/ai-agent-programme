@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Setup Questionnaire</title>
+<meta name="description" content="Set up your AI agents: answer a few questions by typing or speaking, then download a brief for each agent to add to your Claude Project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, calm, encouraging — a form a busy owner finishes in one sitting
+   IDEA: a setup checklist that writes the brief for you as you answer
+   PICTURE: the form itself, with the live .md file building beside it
+   COLOUR and TYPE: white ground, ink, signal green band; Space Grotesk + Inter
+   LAYOUT: green band with title and progress, tab row, form left and live file right; stacked on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--soft:light-dark(#545a63,#a9bdb1);
+--line:light-dark(#dfe5e2,#1d3328);--mist:light-dark(#eafaf2,#0d2018);--green:#00a862;--greenInk:light-dark(#007a47,#38d68f);
+--field:light-dark(#ffffff,#0a1a12);--code:light-dark(#f6f8f7,#0b1d15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--green);color:#04140c}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{max-width:62ch;margin:12px 0 0;font-size:17px}
+.meter{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1 1 240px;height:10px;background:rgba(4,20,12,.18);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#04140c;transition:width .3s}
+.meter b{font-weight:600;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab small{font-size:13px;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:inherit;opacity:.75}
+.tab.done small{color:var(--greenInk)}.tab.done[aria-selected=true] small{color:inherit}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:start}
+.intro h2{font-size:32px}
+.intro p{color:var(--soft);margin:10px 0 0;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;padding:12px 16px;background:var(--mist);border-radius:12px;font-size:15px}
+.facts span{white-space:nowrap}.facts b{font-weight:600}
+fieldset{border:0;margin:28px 0 0;padding:0}
+legend{font:600 20px "Space Grotesk",sans-serif;padding:0;margin-bottom:6px}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q label{display:block;font-weight:600}
+.qh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mic{flex:none;min-height:40px;min-width:44px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.mic svg{width:16px;height:16px}
+.mic[hidden]{display:none}
+.mic.on{background:var(--green);border-color:var(--green);color:#04140c}
+.mic.on svg{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.partial{display:block;font-size:14px;color:var(--soft);font-style:italic;margin-top:6px}
+.partial:empty{display:none}
+.talk{margin-top:14px;font-size:15px;max-width:62ch}
+@media(prefers-reduced-motion:reduce){.mic.on svg{animation:none}}
+.q .h{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+input,select,textarea{width:100%;margin-top:8px;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.warn{border-color:#c0392b;color:#c0392b;background:transparent}
+.btn[hidden]{display:none}
+.side{position:sticky;top:76px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+.side header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.side h3{font-size:16px;overflow-wrap:anywhere}
+.side .acts{display:flex;gap:8px;flex-wrap:wrap}
+.side pre{margin:0;padding:16px;max-height:68vh;overflow:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.status{min-height:22px;padding:0 14px 10px;font-size:14px;color:var(--greenInk)}
+.howto{margin-top:20px;font-size:15px;color:var(--soft)}
+.howto ol{margin:6px 0 0;padding-left:20px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}.side pre{max-height:50vh}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<section class="band top">
+  <div class="wrap">
+    <p style="margin:0 0 14px"><a href="/" style="color:#04140c;font-weight:600">&larr; Back to the 6-Month AI Agent Programme</a></p>
+    <h1>Set up your AI agents</h1>
+    <p>Answer the questions for each agent. As you type, the file on the right fills in. When a section's done, download the .md file and add it to your Claude Project. Your answers are saved in this browser until you clear them.</p>
+    <p class="talk"><b>Prefer to talk?</b> <span id="talkHint">On a phone, tap the microphone on your keyboard and speak your answer.</span></p>
+    <div class="meter"><div class="bar"><i id="barFill"></i></div><b id="barText">0 of 0 answered</b></div>
+  </div>
+</section>
+<nav class="tabs" aria-label="Agents"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<main class="band">
+  <div class="wrap grid">
+    <div>
+      <div class="intro" id="intro"></div>
+      <form id="form" autocomplete="off"></form>
+      <div class="nav">
+        <button class="btn ghost" type="button" id="prev">Back</button>
+        <button class="btn" type="button" id="next">Next section</button>
+      </div>
+    </div>
+    <aside class="side" aria-label="Your file">
+      <header>
+        <h3 id="fname">file.md</h3>
+        <div class="acts">
+          <button class="btn" type="button" id="dl" hidden>Download .md</button>
+          <button class="btn ghost" type="button" id="copy">Copy</button>
+        </div>
+      </header>
+      <div class="status" id="status" role="status"></div>
+      <pre id="preview"></pre>
+    </aside>
+  </div>
+  <div class="wrap howto">
+    <strong>Adding a file to your Claude Project</strong>
+    <ol>
+      <li>Open your Project in Claude, for example "[Business] – Operations".</li>
+      <li>Under Project knowledge, add the downloaded .md file. Add the Business profile file once; each agent file repeats it too.</li>
+      <li>Start your scheduled task and paste in the agent's file contents, so every run has the full brief.</li>
+    </ol>
+    <p><button class="btn warn" type="button" id="clear">Clear all answers</button></p>
+  </div>
+</main>
+<footer class="band"><div class="wrap">Part of the <a href="/">6-Month AI Agent Programme</a>. Every agent drafts work for you to approve; nothing is sent without you.</div></footer>
+
+<script>
+{
+const BIZ={id:'business',n:'',name:'Business profile',role:'Everything every agent needs to know about your business and how you sound.',qs:[
+{s:'The basics',k:'bizName',l:'Business name',p:'Harbour Plumbing Ltd'},
+{s:'The basics',k:'owner',l:'Your name and role',p:'Sam Taylor, owner'},
+{s:'The basics',k:'what',l:'What you do',t:'a',p:'Residential plumbing, hot water cylinders, blocked drains and bathroom renovations.'},
+{s:'The basics',k:'customers',l:'Who your customers are',t:'a',p:'Homeowners and property managers, mostly in older houses.'},
+{s:'The basics',k:'area',l:'Where you work',p:'Nelson, Richmond and Motueka'},
+{s:'The basics',k:'hours',l:'Business hours',p:'Mon–Fri 7.30am–5pm'},
+{s:'The basics',k:'contact',l:'Phone, email and website',t:'a',p:'027 000 0000 · info@example.co.nz · example.co.nz'},
+{s:'How you sound',k:'tone',l:'How you would describe your tone',t:'s',o:['Friendly and relaxed','Warm and professional','Formal','Straight-talking']},
+{s:'How you sound',k:'words',l:'Words or phrases you like to use',p:'Kia ora, no worries, sorted'},
+{s:'How you sound',k:'avoid',l:'Words or phrases to avoid',p:'Dear Sir/Madam, synergy, exclamation marks'},
+{s:'How you sound',k:'signoff',l:'How you sign off emails',p:'Cheers, Sam'},
+{s:'How you sound',k:'example',l:'Paste an email you have written that sounds like you',h:'This is the best guide to your voice.',t:'a'},
+{s:'Boundaries',k:'never',l:'Things Claude must never say or promise',t:'a',p:'Never promise same-day call-outs. Never quote over email without photos.'}
+]};
+const AGENTS=[
+{id:'enquiry',n:'1',name:'Enquiry responder',role:'Checks the inbox for new enquiries and drafts a warm, helpful reply in your voice, with a clear next step.',sched:'Hourly during business hours',conn:'Gmail or Outlook (Microsoft 365)',
+rules:['Save replies as drafts labelled "AI-Enquiry". Never send.','Answer the customer\'s actual question before suggesting a next step.','Put urgent enquiries at the top of the run summary.','Ignore spam, suppliers and existing customer threads.'],qs:[
+{s:'Where enquiries come from',k:'channels',l:'Where do enquiries arrive?',p:'Website form to info@…, Facebook messages forwarded to email'},
+{s:'Where enquiries come from',k:'volume',l:'Roughly how many a week?',p:'10–15'},
+{s:'Answering',k:'common',l:'Your most common enquiries and how you answer them',t:'a',p:'Q: Do you work weekends? A: Emergencies only, call-out from $150 + GST.'},
+{s:'Answering',k:'qualify',l:'What you need to know before you can help',t:'a',p:'Address, a photo of the problem, how urgent it is'},
+{s:'Answering',k:'next',l:'Your preferred next step',t:'s',o:['Book a phone call','Book a site visit','Send a quote','Book online']},
+{s:'Answering',k:'times',l:'When you are free for calls or visits',p:'Weekdays 12–1pm and after 3.30pm'},
+{s:'Answering',k:'booking',l:'Booking link, if you have one'},
+{s:'Edge cases',k:'notfit',l:'Jobs you do not take, and where to refer them',t:'a'},
+{s:'Edge cases',k:'urgent',l:'What counts as urgent, and what should happen',t:'a',p:'Burst pipes or no hot water: flag to me by text straight away.'},
+{s:'Edge cases',k:'speed',l:'How fast you want to reply',p:'Within 2 hours in business hours'}]},
+{id:'quote',n:'2',name:'Quote and proposal builder',role:'Turns your call notes or voice memo into a clear, branded quote the same day.',sched:'On demand, after each call',conn:'Google Drive or OneDrive',
+rules:['Use only the prices in this file. If a price is not listed, leave a [CHECK PRICE] gap.','List assumptions and anything you had to guess at the top for the owner to check.','Restate the customer\'s problem in their own words.','End with one clear next step to accept the quote.'],qs:[
+{s:'Pricing',k:'pricing',l:'Your services and prices',t:'a',p:'Hot water cylinder swap: from $2,400 + GST\nDrain unblock: $180 + GST first hour'},
+{s:'Pricing',k:'method',l:'How you price',t:'s',o:['Fixed price','Hourly rate plus materials','Per unit or m²','A mix of these']},
+{s:'Pricing',k:'rates',l:'Hourly rate, call-out fee and minimum charge',p:'$95/hr, $75 call-out, 1 hour minimum'},
+{s:'Pricing',k:'gst',l:'GST',t:'s',o:['Prices shown + GST','Prices include GST','Not GST registered']},
+{s:'What is in and out',k:'incl',l:'Usually included',t:'a'},
+{s:'What is in and out',k:'excl',l:'Usually excluded',t:'a',p:'Council consents, making good of plasterboard'},
+{s:'What is in and out',k:'extras',l:'Common add-ons or upsells',t:'a'},
+{s:'Terms',k:'deposit',l:'Deposit and payment terms',p:'30% deposit, balance within 7 days of completion'},
+{s:'Terms',k:'valid',l:'How long quotes are valid',p:'30 days'},
+{s:'Terms',k:'tcs',l:'Terms and conditions (paste, or say where they live)',t:'a'},
+{s:'Terms',k:'template',l:'Where your quote template lives',p:'Google Drive › Templates › Quote'},
+{s:'Terms',k:'before',l:'Information you need before quoting',t:'a'}]},
+{id:'invoice',n:'3',name:'Invoice and payment chaser',role:'Checks unpaid invoices each week and drafts reminder emails that get firmer over time.',sched:'Weekly, Tuesday 9am',conn:'Xero (read-only) plus Gmail or Outlook',
+rules:['Include the invoice number, amount and due date in every reminder.','Save reminders as drafts. Never send.','Finish each run with a summary of the total owed, by customer and by age.','If a customer has replied about the invoice, do not draft a reminder. Flag it instead.'],qs:[
+{s:'Your system',k:'system',l:'Accounting software',t:'s',o:['Xero','MYOB','QuickBooks','Other']},
+{s:'Your system',k:'terms',l:'Standard payment terms',p:'20th of the month following'},
+{s:'Your system',k:'pay',l:'How customers pay',p:'Bank transfer with the invoice number as reference, or the pay-now link on the invoice'},
+{s:'Reminder schedule',k:'r1',l:'First reminder: when, and how firm',p:'7 days overdue, friendly nudge'},
+{s:'Reminder schedule',k:'r2',l:'Second reminder',p:'14 days overdue, polite but clear'},
+{s:'Reminder schedule',k:'r3',l:'Final reminder',p:'30 days overdue, mention next steps'},
+{s:'Reminder schedule',k:'after',l:'What happens after the final reminder',t:'a',p:'I phone them myself. Claude flags them to me.'},
+{s:'Special cases',k:'skip',l:'Customers never to chase automatically',t:'a'},
+{s:'Special cases',k:'fees',l:'Late fees or interest policy'},
+{s:'Special cases',k:'cc',l:'Who else should be copied in'}]},
+{id:'social',n:'4',name:'Social media content agent',role:'Turns the week\'s jobs, photos and wins into ready-to-post social content in your voice.',sched:'Weekly, Friday',conn:'Google Drive (Canva optional)',
+rules:['Save posts to a "Next week\'s posts" doc for the owner to schedule.','Never name a customer or show an address without consent noted in the folder.','Match the length and style of the past post in this file.','Suggest which photo goes with each post.'],qs:[
+{s:'Where and who',k:'platforms',l:'Platforms you post on',p:'Facebook, Instagram'},
+{s:'Where and who',k:'audience',l:'Who you are talking to',t:'a'},
+{s:'Where and who',k:'freq',l:'How often you want to post',p:'3 times a week'},
+{s:'What to post',k:'pillars',l:'Three or four themes for your posts',t:'a',p:'Before-and-after jobs, quick tips, meet the team, customer stories'},
+{s:'What to post',k:'cta',l:'What you want people to do',p:'Message us for a free quote'},
+{s:'What to post',k:'tags',l:'Hashtags you use'},
+{s:'What to post',k:'good',l:'Paste a past post that did well',t:'a'},
+{s:'Guardrails',k:'folder',l:'Where you will drop photos and job notes',p:'Google Drive › Social › This week'},
+{s:'Guardrails',k:'consent',l:'Customer privacy and photo consent rules',t:'a',p:'No house numbers or faces without permission'},
+{s:'Guardrails',k:'offlimits',l:'Topics to stay away from'}]},
+{id:'followup',n:'5',name:'Customer follow-up and review agent',role:'Checks in with customers after each job, asks happy ones for a review and flags unhappy ones straight away.',sched:'Daily',conn:'Google Calendar or your job system, plus Gmail or Outlook',
+rules:['Only include the review link when the customer has already been positive.','Put any complaint or negative tone at the top of the run summary.','Save messages as drafts. Never send.','Do not contact the same customer twice about the same job.'],qs:[
+{s:'Finding finished jobs',k:'where',l:'Where completed jobs are recorded',p:'Google Calendar events marked DONE'},
+{s:'Finding finished jobs',k:'when',l:'How many days after a job to check in',p:'3 days'},
+{s:'The message',k:'thanks',l:'What you want the check-in to say',t:'a'},
+{s:'The message',k:'review',l:'Your Google review link'},
+{s:'The message',k:'other',l:'Other review sites',p:'NoCowboys, Builderscrack'},
+{s:'The message',k:'referral',l:'Referral offer, if any'},
+{s:'When things go wrong',k:'complaint',l:'How to handle an unhappy customer',t:'a',p:'Do not ask for a review. Flag it to me the same day.'},
+{s:'When things go wrong',k:'flag',l:'Who gets flagged, and how'},
+{s:'When things go wrong',k:'exclude',l:'Customers to leave out',t:'a'}]},
+{id:'brief',n:'6',name:'Daily business brief',role:'Gives the owner a one-screen summary of today: meetings, emails that need them, money, and the first thing to do.',sched:'Weekdays, morning',conn:'Gmail, Google Calendar, Xero and your task tool',schedKey:'time',
+rules:['Lead with the one thing to do first.','Keep it to one screen.','Link to each email or event mentioned.','If an app could not be reached, say so in one line.'],qs:[
+{s:'Timing and delivery',k:'time',l:'When you want it',p:'Weekdays 7am'},
+{s:'Timing and delivery',k:'deliver',l:'How you want to get it',t:'s',o:['Phone notification','Email','Both']},
+{s:'What to include',k:'vips',l:'People whose emails always matter',t:'a'},
+{s:'What to include',k:'numbers',l:'Numbers to watch',t:'a',p:'Money in yesterday, overdue invoices, new enquiries'},
+{s:'What to include',k:'priorities',l:'Your top three priorities this quarter',t:'a'},
+{s:'What to include',k:'apps',l:'Apps to check',p:'Gmail, Google Calendar, Xero, Trello'},
+{s:'Keep it useful',k:'ignore',l:'What to leave out',t:'a',p:'Newsletters, supplier promos'},
+{s:'Keep it useful',k:'format',l:'How long, and in what shape',t:'s',o:['One screen, bullet points','Short paragraphs','Top five only']}]}
+];
+const TABS=[BIZ,...AGENTS],KEY='agent-questionnaire-v1';
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+let dict=null,micKey=null,micState='idle';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+let cur=TABS.some(t=>t.id===location.hash.slice(1))?location.hash.slice(1):'business';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=(t,q)=>(S[t.id+'.'+q.k]||'').trim();
+const count=t=>t.qs.filter(q=>val(t,q)).length;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const slug=s=>(s||'business').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'business';
+const tab=()=>TABS.find(t=>t.id===cur);
+const sections=t=>[...new Set(t.qs.map(q=>q.s))];
+
+function block(t){
+  let out='';
+  for(const s of sections(t)){
+    const qs=t.qs.filter(q=>q.s===s&&val(t,q));
+    if(!qs.length)continue;
+    out+='\n## '+s+'\n';
+    for(const q of qs){const v=val(t,q);out+=v.includes('\n')||v.length>80?'\n**'+q.l+'**\n'+v+'\n':'- **'+q.l+':** '+v+'\n'}
+  }
+  return out;
+}
+function md(t){
+  const biz=val(BIZ,BIZ.qs[0])||'[Business name]',owner=val(BIZ,BIZ.qs[1])||'the owner';
+  const date=new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'long',year:'numeric'});
+  if(t===BIZ)return '# Business profile – '+biz+'\n\n_Prepared '+date+' for Claude Project knowledge._\n'+(block(BIZ)||'\n_No answers yet._\n');
+  const sch=(t.schedKey&&val(t,t.qs.find(q=>q.k===t.schedKey)))||t.sched;
+  let m='# Agent '+t.n+': '+t.name+' – '+biz+'\n\n_Prepared '+date+' for Claude Project knowledge._\n\n## What this agent does\n'+t.role+'\n\n- **Runs:** '+sch+'\n- **Connectors:** '+t.conn+'\n- **Works for:** '+owner+'\n';
+  m+=block(t)||'\n_No answers for this agent yet._\n';
+  const bz=block(BIZ);
+  if(bz)m+='\n---\n\n# About the business'+bz.replace(/\n## /g,'\n### ');
+  const tone=val(BIZ,BIZ.qs.find(q=>q.k==='tone')),never=val(BIZ,BIZ.qs.find(q=>q.k==='never'));
+  m+='\n---\n\n## Rules Claude must follow\n'+t.rules.map(r=>'- '+r).join('\n')+'\n- Prepare everything as a draft for '+owner+' to approve. Never send, post, pay or change records without approval.\n- Write in New Zealand English'+(tone?', in a '+tone.toLowerCase()+' tone':'')+'.\n- Never invent prices, dates, reviews or promises. If information is missing, say what is missing rather than guessing.\n';
+  if(never)m+='- Also never: '+never.replace(/\n+/g,' ')+'\n';
+  return m;
+}
+function fname(t){return slug(val(BIZ,BIZ.qs[0]))+'-'+(t===BIZ?'business-profile':t.n+'-'+slug(t.name))+'.md'}
+
+function renderTabs(){
+  $('tabs').innerHTML=TABS.map(t=>{const c=count(t),n=t.qs.length;return '<button class="tab'+(c===n?' done':'')+'" role="tab" type="button" data-id="'+t.id+'" aria-selected="'+(t.id===cur)+'">'+(t.n?t.n+'. ':'')+esc(t.name)+' <small>'+c+'/'+n+'</small></button>'}).join('');
+  const all=TABS.reduce((a,t)=>a+t.qs.length,0),done=TABS.reduce((a,t)=>a+count(t),0);
+  $('barFill').style.width=(all?done/all*100:0)+'%';
+  $('barText').textContent=done+' of '+all+' answered';
+}
+function renderForm(){
+  const t=tab();
+  $('intro').innerHTML='<h2>'+(t.n?'Agent '+t.n+': ':'')+esc(t.name)+'</h2><p>'+esc(t.role)+'</p>'+(t.sched?'<div class="facts"><span><b>Runs:</b> '+esc(t.sched)+'</span><span><b>Connects to:</b> '+esc(t.conn)+'</span></div>':'');
+  $('form').innerHTML=sections(t).map(s=>'<fieldset><legend>'+esc(s)+'</legend>'+t.qs.filter(q=>q.s===s).map(q=>{
+    const id='f-'+t.id+'-'+q.k,v=esc(S[t.id+'.'+q.k]||''),ph=q.p?' placeholder="'+esc(q.p)+'"':'',h=q.h?'<span class="h">'+esc(q.h)+'</span>':'';
+    let f;
+    if(q.t==='a')f='<textarea id="'+id+'" data-k="'+q.k+'"'+ph+'>'+v+'</textarea>';
+    else if(q.t==='s')f='<select id="'+id+'" data-k="'+q.k+'"><option value="">Choose one</option>'+q.o.map(o=>'<option'+(S[t.id+'.'+q.k]===o?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>';
+    else f='<input id="'+id+'" data-k="'+q.k+'" value="'+v+'"'+ph+'>';
+    const mic=q.t==='s'?'':'<button type="button" class="mic" data-mic="'+q.k+'" aria-pressed="false"'+(dict?'':' hidden')+'>'+MIC+'<span>Speak</span></button>';
+    return '<div class="q"><div class="qh"><div><label for="'+id+'">'+esc(q.l)+'</label>'+h+'</div>'+mic+'</div>'+f+'<span class="partial" id="p-'+q.k+'"></span></div>';
+  }).join('')+'</fieldset>').join('');
+  const i=TABS.indexOf(t);
+  $('prev').style.visibility=i?'visible':'hidden';
+  $('next').textContent=i<TABS.length-1?'Next: '+TABS[i+1].name:'All done';
+  $('next').disabled=i===TABS.length-1;
+}
+function renderPreview(){const t=tab();$('preview').textContent=md(t);$('fname').textContent=fname(t)}
+function go(id,top){if(dict&&dict.active())dict.stop().catch(()=>{});micKey=null;cur=id;try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}renderTabs();renderForm();renderPreview();$('status').textContent='';if(top)window.scrollTo({top:0})}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(b.dataset.id)});
+$('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[cur+'.'+k]=e.target.value;save();renderTabs();renderPreview()});
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('prev').addEventListener('click',()=>{const i=TABS.indexOf(tab());if(i>0)go(TABS[i-1].id,true)});
+$('next').addEventListener('click',()=>{const i=TABS.indexOf(tab());if(i<TABS.length-1)go(TABS[i+1].id,true)});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id!==cur&&TABS.some(t=>t.id===id))go(id)});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(md(tab()));$('status').textContent='Copied. Paste it into a new file named '+fname(tab())+'.'}catch(e){$('status').textContent='Copy was blocked. Select the text below and copy it instead.'}});
+let armed=false;
+$('clear').addEventListener('click',()=>{if(!armed){armed=true;$('clear').textContent='Tap again to clear everything';setTimeout(()=>{armed=false;$('clear').textContent='Clear all answers'},4000);return}S={};save();armed=false;$('clear').textContent='Clear all answers';go('business',true)});
+
+let dl=null;
+const plainDl={save({filename,data}){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return Promise.resolve({status:'saved'})}};
+(async()=>{if(window.claude){try{dl=await window.claude.use('downloads')}catch(e){dl=null}}else{dl=plainDl}if(dl)$('dl').hidden=false})();
+$('dl').addEventListener('click',async()=>{if(!dl)return;const t=tab();try{await dl.save({filename:fname(t),data:new Blob([md(t)],{type:'text/markdown'})});$('status').textContent='Saved '+fname(t)+'.'}catch(e){const c=e&&e.code;if(c==='declined'){$('status').textContent='Download cancelled.';return}if(c==='rate_limited'){$('status').textContent='One moment, then try again.';return}if(c!=='bad_request'){$('dl').hidden=true}$('status').textContent=c==='host_unavailable'?'This app cannot save files. Open the page in a browser, or use Copy.':'The download did not go through. Use Copy instead.'}});
+
+function field(k){return $('f-'+cur+'-'+k)}
+function drawMics(){for(const b of document.querySelectorAll('.mic')){const on=micState!=='idle'&&b.dataset.mic===micKey;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?(micState==='listening'?'Listening… tap to stop':'Starting…'):'Speak'}}
+function hideMics(msg){dict=null;for(const b of document.querySelectorAll('.mic'))b.hidden=true;$('talkHint').textContent='Tap the microphone on your keyboard to speak your answer.';if(msg)$('status').textContent=msg}
+$('form').addEventListener('click',e=>{
+  const b=e.target.closest('.mic');if(!b||!dict)return;
+  const k=b.dataset.mic;
+  if(micState!=='idle'&&micKey===k){dict.stop().catch(()=>{});return}
+  micKey=k;drawMics();
+  const f=field(k);if(f)f.focus();
+  dict.start().catch(err=>{const c=err&&err.code;
+    if(c==='not_granted'||c==='unavailable')hideMics('Speaking is switched off here. You can still type, or use your keyboard microphone.');
+    else if(c==='rate_limited')$('status').textContent='The microphone is busy. Try again in a moment.';
+    else if(c!=='stopped'&&c!=='dismissed')$('status').textContent='The microphone did not start. Please try again.'});
+});
+function webDict(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  let r=null,st='idle',why='stopped',hP=()=>{},hF=()=>{},hS=()=>{};
+  const set=(s,rs)=>{st=s;hS(s==='idle'?{state:s,reason:rs}:{state:s})};
+  return{
+    start(){if(r)return Promise.resolve();return new Promise((res,rej)=>{
+      r=new SR();r.continuous=true;r.interimResults=true;r.lang=navigator.language||'en-NZ';let ok=false;
+      r.onstart=()=>{ok=true;set('listening');res()};
+      r.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)hF({text:' '+t.trim()});else live+=t}hP({text:live})};
+      r.onerror=e=>{why=(e.error==='not-allowed'||e.error==='service-not-allowed')?'not_granted':(e.error==='no-speech'||e.error==='aborted')?'stopped':'upstream_error';if(!ok)rej({code:why})};
+      r.onend=()=>{r=null;set('idle',why);why='stopped'};
+      set('starting');try{r.start()}catch(err){r=null;set('idle','upstream_error');rej({code:'upstream_error'})}})},
+    stop(){if(!r)return Promise.resolve();return new Promise(res=>{const end=r.onend;r.onend=()=>{end();res()};r.stop()})},
+    active(){return st!=='idle'},
+    onPartial(h){hP=h;return()=>{}},onFinal(h){hF=h;return()=>{}},onState(h){hS=h;return()=>{}}};
+}
+(async()=>{let d=null;if(window.claude){try{d=await window.claude.use('dictation')}catch(e){d=null}}else{d=webDict()}if(!d)return;
+  dict=d;
+  for(const b of document.querySelectorAll('.mic'))b.hidden=false;
+  $('talkHint').textContent='Tap Speak next to any question and talk. Your words appear in the box, and you can edit them after.';
+  d.onPartial(({text})=>{const p=micKey&&$('p-'+micKey);if(p)p.textContent=text});
+  d.onFinal(({text})=>{const f=micKey&&field(micKey);if(!f)return;const p=$('p-'+micKey);if(p)p.textContent='';f.value=f.value?f.value+text:text.replace(/^\s+/,'');f.dispatchEvent(new Event('input',{bubbles:true}))});
+  d.onState(({state,reason})=>{micState=state;drawMics();
+    if(state==='idle'){for(const p of document.querySelectorAll('.partial'))p.textContent='';
+      if(reason==='not_granted'||reason==='unavailable')hideMics('Speaking is switched off here. You can still type, or use your keyboard microphone.');
+      else if(reason==='upstream_error')$('status').textContent='The microphone stopped unexpectedly. Tap Speak to try again.';
+      else if(reason==='time_limit')$('status').textContent='Listening stopped after an hour. Tap Speak to carry on.'}});
+})();
+
+go(cur);
+}
+</script>
+</body>
+</html>

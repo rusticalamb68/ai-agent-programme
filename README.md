@@ -9,11 +9,14 @@ Interactive sales brochure for Rustica's small business offer: one new AI agent 
 - What's included every month
 - A time-back calculator that compares the owner's own estimate with the programme cost
 - Who it's for, frequently asked questions, about Rustica, and contact details
-- A link to the setup questionnaire: https://ai-agent-questionnaire-ten.vercel.app
+- A link to the setup questionnaire at `/questionnaire/`
 
 ## Files
 
-- `index.html`: the whole page (HTML, CSS and JavaScript in one file, no build step).
+- `index.html`: the brochure (HTML, CSS and JavaScript in one file, no build step).
+- `questionnaire/index.html`: the setup questionnaire. Owners answer by typing or speaking and download a Markdown brief for each agent.
+
+Live at https://agents.rusticalamb.com
 
 ## Deploying
 
